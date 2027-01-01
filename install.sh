@@ -77,14 +77,6 @@ installer() {
     install -Dm644 "$SCRIPT_DIR/modules/mod_05.sh" "$MODULE_PATH/execution-modules/mod_05.sh"
     success "Function modules installed."
     
-    step "Installing AUR infected programs list..."
-    if [[ ! -f "$SCRIPT_DIR/components/infected_packages.txt" ]]; then
-        echo "Can't find 'infected_packages.txt' file. (text file for AUR attack verification.)"
-        exit 1
-    fi
-    install -Dm644 "$SCRIPT_DIR/components/infected_packages.txt" "$MODULE_PATH/components/infected_packages.txt"
-    success "AUR infected programs list installed."
-    
     step "Adjusting permissions for $REAL_USER"
     chmod +x "$INSTALL_PATH"
     success "Done."
