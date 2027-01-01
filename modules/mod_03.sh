@@ -37,7 +37,7 @@ flatpak_only() {
         -sr|src|search|-s)        flat_cmd="search" ;;
         -qr|qur|query|-q)         flat_cmd="list" ;;
         -cc|cac|cache|-c)         flat_cmd="uninstall --unused" ;;
-        --check-upds|--check-updates) flat_cmd="remote-ls --updates" ;;
+        -cu|check-upds|--check-updates) flat_cmd="remote-ls --updates" ;;
         *) error "$M_FLAT_NOT_SUP" ;;
     esac
     log_type="1" && mklog "flatpak $flat_cmd ${final_args[*]}" "flatpak-only" "0"

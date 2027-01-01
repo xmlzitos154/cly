@@ -3,4 +3,4 @@
 
 # upload date:    2026-09-03
 # init version:   v7.5.4-2
-# latest version: v7.6.2-3
+# latest version: v7.6.3-1

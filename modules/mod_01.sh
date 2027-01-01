@@ -87,7 +87,7 @@ inform() {
 #   printf -v version_padded "v%-14s" "$ver"
 echo -e "${CYAN}${BOLD}       _..._                         "
 echo -e "${CYAN}${BOLD}    .-'_..._''. .---.                "
-echo -e "${CYAN}${BOLD}  .' .'      '.\|   |                "
+echo -e "${CYAN}${BOLD}  .' .'      '.\|   /                "
 echo -e "${CYAN}${BOLD} / .'           |   |.-.          .- "
 echo -e "${CYAN}${BOLD}. '             |   | \ \        / / "
 echo -e "${CYAN}${BOLD}| |             |   |  \ \      / /  "

@@ -1,6 +1,6 @@
 [![Bash](https://img.shields.io/badge/Language-Bash-4EAA25?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
 [![Arch Linux](https://img.shields.io/badge/OS-Arch_Linux-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://archlinux.org)
-[![cly](https://img.shields.io/badge/CLY-v7.6.2-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://aur.archlinux.org/packages/cly)
+[![cly](https://img.shields.io/badge/CLY-v7.6.3-1793D1?style=for-the-badge&logo=arch-linux&logoColor=white)](https://aur.archlinux.org/packages/cly)
 
 # cly
 
@@ -109,7 +109,6 @@ cly [command] [options] [packages]
 | `--no-log`                  |         | Don't log the executed command                                                                              |
 | `--create-backup`           | `-cb`   | Backup local package maps complete with SHA256 integrity validation                                         |
 | `--restore-backup`          | `-rb`   | Mass-reinstall packages structured within an active CLY backup list                                         |
-| `--aur-check`               |         | Search for AUR infected packages on your system                                                             |
 
 ### Power-User Options
 
@@ -195,4 +194,4 @@ cly --restore-backup --path ~/safe_state.txt # handles targets outside default e
 
 Distributed under the MIT License. Developed with love by xml.dev with support of FreaK
 
-version: **7.6.2 - Release 3**
+version: **7.6.3 - Release 1**

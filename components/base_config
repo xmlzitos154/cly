@@ -24,6 +24,3 @@ def "NETWORK_TESTING"         "true"       ## Default: true
 
 # set default backend (yay or paru), for automatic backend detection use "auto" (auto/yay/paru/pacman)
 def "DEFAULT_BACKEND"         "auto"       ## Default: auto
-
-# Run malware check before packages installation (true/false)
-def "MALWARE_CHECK"           "true"       ## Default: true

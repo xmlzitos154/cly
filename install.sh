@@ -112,7 +112,7 @@ remover() {
     success "modules removed."
     
     [[ -d "$REAL_HOME/.local/share/cly" ]] && rm -fr "$REAL_HOME/.local/share/cly" && success "Config/backup removed."
-    
+    [[ -d "$REAL_HOME/.config/cly" ]] && rm -fr "$REAL_HOME/.config/cly" && success "Config file removed."
     [[ -d "/usr/share/doc/cly" ]] && step "Removing README.md..." && rm -fr "/usr/share/doc/cly" && success "README.md Removed (why do you have this?)" # <-- if someones install cly with aur, and uninstall with this script for some reason.
     
     echo -e "\n${Y}Uninstallation complete.${NC}"

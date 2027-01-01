@@ -2,8 +2,8 @@
 
 ## CLY - A Semantic AUR Helper wrapper written in bash
 
-ver="7.6.2"
-rc="release-3"
+ver="7.6.3"
+rc="release-1"
 
 set -o pipefail
 
@@ -36,13 +36,12 @@ def() {
                 exit 1
                 elif (( value <= 1000000 )); then
                 MAX_LOG_SIZE="$value"
-                elif (( value > 100000 )); then
+                elif (( value > 1000000 )); then
                 MAX_LOG_SIZE="infinite"
             fi
             
         ;;
         "ALWAYS_USE_NOCONFIRM")
-            always_no_confirm="false"
             case "$value" in
                 true)  ALWAYS_NOCONFIRM="true"  ;;
                 false) ALWAYS_NOCONFIRM="false" ;;
@@ -222,7 +221,7 @@ log_rotate; detback; load_lang
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
-        --edit-config|updater|doctor|ra|--create-snapshot|dp|why|--ignore|pin|statsb|--pacdiff|--ping|--create-backup|--restore-backup|install|-i|remove|-r|update|-u|search|-s|query|-q|cache|-c|orphan|-o|mirrors|-m|slog|-cl|-sl|--fix-keys|--check-updates|--check-infected)
+        --edit-config|updater|doctor|ra|--create-snapshot|dp|why|--ignore|pin|stats|--stats|--pacdiff|--ping|--create-backup|--restore-backup|install|-i|remove|-r|update|-u|search|-s|query|-q|cache|-c|orphan|-o|mirrors|-m|slog|-cl|-sl|--fix-keys|--check-updates)
             [[ -z "$action" ]] && action="$1" || final_args+=("$1")
         ;;
         -test|--testing)                 MODULES_FOLDER="./modules"; modules_test=1; load_modules ;;
@@ -274,7 +273,6 @@ case "$action" in
         fi
         exit 0
     ;;
-    --malware-check|--check-infected|aur-scanner|--aur-scanner) aur_scanner ;;
     check|-cu|check-upds|--check-updates)       check_updates ;;
     -Rsn|-ra|--remove-agressive)                logback; agrmode=1; func="r"; proc_func ;;
     mksnap|--create-snapshot)                   mksnap; exit 0 ;;
@@ -314,15 +312,6 @@ fi
 
 if [[ -n "$cmd" ]]; then
     [[ "$func" != "s" ]] && log_type="2" && mklog "Executing $backend $cmd ${final_args[@]} ${back_flags[@]}"
-    if [[ "$func" == "i" && "$MALWARE_CHECK" == "true" ]]; then
-        echo " $CC $M_SEARCH_INFECTED"
-        for pkg in "${final_args[@]}"; do
-            grep -Exi "$pkg" "$MODULES_FOLDER/components/infected_packages.txt" &>/dev/null && {
-                echo -e "${YELLOW} $ALERT $M_INFECTED_PKG_FOUND: $pkg"
-                exit 1
-            }
-        done
-    fi
     "$backend" "$cmd" "${final_args[@]}" "${back_flags[@]}" 2>&1 | tee "$tmp_out"
     exit_code=${PIPESTATUS[0]}
     rflat
